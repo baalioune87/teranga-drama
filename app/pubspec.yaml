@@ -1,0 +1,35 @@
+name: teranga_drama
+description: Teranga Drama — App de streaming VOD de dramas sénégalais (Flutter + Firebase).
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+  # Firebase
+  firebase_core: ^2.32.0
+  firebase_auth: ^4.20.0        # Auth par numéro de téléphone (SMS)
+  cloud_firestore: ^4.17.0      # Catalogue, séries, épisodes, abonnements
+  firebase_storage: ^11.7.0     # Affiches / posters
+  # Player vidéo
+  video_player: ^2.8.2          # (remplaçable par better_player / chewie pour HLS + DRM)
+  chewie: ^1.7.5
+  # UI / utilitaires
+  cached_network_image: ^3.3.1
+  intl: ^0.19.0                 # formatage FCFA
+  shared_preferences: ^2.2.3    # continuer à regarder (offline)
+  http: ^1.2.0                  # appels API paiements (Wave / OM)
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/

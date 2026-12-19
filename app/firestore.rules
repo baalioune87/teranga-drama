@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Profil utilisateur : seul le propriétaire lit/écrit son document.
+    match /users/{uid} {
+      allow read, update: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid;
+
+      // L'activation d'abonnement doit passer par le serveur (webhook
+      // Wave / OM), pas par le client :
+      allow update: if request.auth.uid == uid
+                    && !request.resource.data.diff(resource.data)
+                        .affectedKeys().hasAny(['plan', 'planExpiresAt']);
+    }
+
+    // Catalogue public en lecture seule (géré via console/admin).
+    match /series/{id} {
+      allow read: if true;
+      allow write: if false;
+      match /episodes/{epId} {
+        allow read: if true;
+        allow write: if false;
+      }
+    }
+  }
+}
