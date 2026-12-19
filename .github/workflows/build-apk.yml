@@ -1,37 +1,25 @@
-name: Build APK
+name: Deploy Teranga Drama
 
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
+    branches:
+      - main
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-- name: Set up Java 17
-        uses: actions/setup-java@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          distribution: temurin
-          java-version: "17"
+          node-version: 20
 
-- name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
+      - name: Install dependencies
+        run: npm install
 
-- name: Pub get
-        working-directory: app
-        run: flutter pub get
-
-- name: Build APK (release)
-        working-directory: app
-        run: flutter build apk --release
-
-- name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: teranga-drama-apk
-          path: app/build/app/outputs/flutter-apk/app-release.apk
+      - name: Build project
+        run: npm run build
