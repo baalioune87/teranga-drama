@@ -15,7 +15,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: "17"
 
 - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -25,19 +25,6 @@ jobs:
 - name: Pub get
         working-directory: app
         run: flutter pub get
-
-- name: Stub firebase_options.dart
-        working-directory: app
-        run: |
-          cat > lib/firebase_options.dart << 'EOF'
-          import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
-          class DefaultFirebaseOptions {
-            static FirebaseOptions get current => const FirebaseOptions(
-              apiKey: 'stub', appId: 'stub', messagingSenderId: 'stub',
-              projectId: 'stub', storageBucket: 'stub',
-            );
-          }
-          EOF
 
 - name: Build APK (release)
         working-directory: app
