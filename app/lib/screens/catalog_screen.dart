@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../core/theme.dart';
 import '../models/models.dart';
@@ -32,7 +31,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             children: [
               _chip('Tout', null),
-              ...genres.map(_chip),
+              ...genres.map((g) => _chip(g, g)),
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 8),
                 child: Center(child: Text('Wolof VOST',
@@ -42,13 +41,13 @@ class _CatalogScreenState extends State<CatalogScreen> {
           ),
         ),
         Expanded(
-          child: StreamBuilder<QuerySnapshot>(
+          child: StreamBuilder<List<Series>>(
             stream: _catalog.byGenre(_genre),
             builder: (context, snap) {
               if (!snap.hasData) {
                 return const Center(child: CircularProgressIndicator());
               }
-              final list = snap.data!.docs.map(Series.fromDoc).toList();
+              final list = snap.data!;
               return GridView.builder(
                 padding: const EdgeInsets.all(16),
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(

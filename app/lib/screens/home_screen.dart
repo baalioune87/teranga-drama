@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import '../core/theme.dart';
 import '../models/models.dart';
 import '../services/catalog_service.dart';
@@ -53,18 +52,18 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _homeBody() {
-    return StreamBuilder<QuerySnapshot>(
+    return StreamBuilder<List<Series>>(
       stream: _catalog.topSeries(),
       builder: (context, snap) {
         if (!snap.hasData) {
           return const Center(child: CircularProgressIndicator());
         }
-        final all = snap.data!.docs;
+        final all = snap.data!;
         if (all.isEmpty) {
           return const Center(child: Text('Catalogue bientôt disponible'));
         }
-        final hero = Series.fromDoc(all.first); // TODO: trier par date
-        final rest = all.skip(1).map(Series.fromDoc).toList();
+        final hero = all.first; // TODO: trier par date
+        final rest = all.skip(1).toList();
         return ListView(
           children: [
             HeroBanner(series: hero),

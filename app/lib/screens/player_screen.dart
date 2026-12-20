@@ -57,7 +57,6 @@ class _PlayerScreenState extends State<PlayerScreen> {
       videoPlayerController: ctrl,
       autoPlay: true,
       looping: false,
-      subtitleBuilders: const DefaultSubtitlesBuilder(),
     );
     setState(() { _videoCtrl = ctrl; _current = ep; });
   }

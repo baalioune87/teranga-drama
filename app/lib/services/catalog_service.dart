@@ -13,11 +13,11 @@ class CatalogService {
       .snapshots()
       .map((s) => s.docs.map(Series.fromDoc).toList());
 
-  Stream<List<Series>> byGenre(String? genre) => _db
-      .collection('series')
-      .where(genre == null ? 'isPremium' : 'genre', isEqualTo: genre ?? true)
-      .snapshots()
-      .map((s) => s.docs.map(Series.fromDoc).toList());
+  Stream<List<Series>> byGenre(String? genre) {
+    Query<Map<String, dynamic>> q = _db.collection('series');
+    if (genre != null) q = q.where('genre', isEqualTo: genre);
+    return q.snapshots().map((s) => s.docs.map(Series.fromDoc).toList());
+  }
 
   /// Recherche par mots-clés normalisés (champ `searchKeywords` sur chaque
   /// série : titre, genre et cast normalisés, un mot par entrée).
