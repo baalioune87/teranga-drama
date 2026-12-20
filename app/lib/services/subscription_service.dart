@@ -39,16 +39,16 @@ extension PaymentMethodX on PaymentMethod {
         PaymentMethod.freeMoney => 'Free Money',
       };
 
-  /// URL de paiement / deep link — à remplacer par l'intégration réelle
-  /// de l'API du fournisseur (Wave Checkout, OM API via merchant, etc.).
-  String checkoutUrl(Plan plan) => switch (this) {
-        PaymentMethod.wave =>
-          'https://pay.wave.com/c_momosn/?amount=${plan.priceFcfa}',
-        PaymentMethod.orangeMoney =>
-          'https://api.orange.com/orange-money-webpay/sn/v1/webpayment?amount=${plan.priceFcfa}',
-        PaymentMethod.freeMoney =>
-          'https://www.sentmoney.sn/pay?amount=${plan.priceFcfa}',
+  /// Numéro destinataire des paiements (transfert mobile money).
+  String get recipientPhone => switch (this) {
+        PaymentMethod.wave => '+221785354298',
+        PaymentMethod.orangeMoney => '+221785354298',
+        PaymentMethod.freeMoney => '+221763198995',
       };
+
+  /// Instructions de paiement affichées à l'utilisateur.
+  String instructions(Plan plan) =>
+      'Envoyez ${plan.priceFcfa} FCFA par $name au $recipientPhone.';
 }
 
 /// Gère l'abonnement de l'utilisateur (Firestore) et le paiement.
@@ -78,14 +78,9 @@ class SubscriptionService extends ChangeNotifier {
     required Plan plan,
     required PaymentMethod method,
   }) async {
-    // 1) Ouvrir le tunnel de paiement (Checkout URL à ouvrir via url_launcher
-    //    côté UI ; ici on retourne l'URL au widget appelant).
-    final url = method.checkoutUrl(plan);
-
-    // 2) Après confirmation du paiement (webhook serveur recommandé),
-    //    activer l'abonnement :
-    // await activate(uid, plan);
-    return url;
+    // Paiement par transfert vers le numéro du fournisseur choisi.
+    // L'abonnement est activé côté serveur une fois le paiement vérifié.
+    return method.instructions(plan);
   }
 
   /// Appelé par le callback/serveur une fois le paiement confirmé.

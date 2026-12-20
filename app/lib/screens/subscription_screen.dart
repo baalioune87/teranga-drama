@@ -50,16 +50,16 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                 ? null
                 : () async {
                     // Ouvre le tunnel de paiement du fournisseur.
-                    final url = await subs.subscribe(
+                    final instructions = await subs.subscribe(
                       uid: auth.user!.uid,
                       plan: _selected!,
                       method: _method,
                     );
                     setState(() => _status =
-                        'Paiement ${_method.name} : ouvrez ce lien pour payer '
-                        '(${_selected!.priceFcfa} FCFA) :\n$url\n\n'
-                        'Après confirmation du paiement, l\'abonnement est '
-                        'activé automatiquement.');
+                        '$instructions\n\n'
+                        'Indiquez votre numéro de compte en référence. '
+                        'Votre abonnement est activé dès la vérification '
+                        'du paiement.');
                   },
             child: const Text("S'abonner — 7 jours d'essai gratuit"),
           ),
